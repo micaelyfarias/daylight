@@ -1,0 +1,22 @@
+Daylight · versão site instalável
+================================
+
+Esta pasta é o Daylight completo. Qualquer pessoa abre pelo link, sem conta no Claude,
+e pode instalar no celular e no computador. Os dados de cada pessoa ficam só no
+aparelho dela (com backup em Ajustes).
+
+COMO COLOCAR NO AR (grátis) — Netlify
+1. Descompacte o arquivo miora-site.zip no seu computador.
+2. Entre em https://app.netlify.com/drop e crie uma conta grátis.
+3. Arraste a pasta "site" para a área indicada.
+4. Pronto: aparece um link (ex.: nome-aleatorio.netlify.app).
+   Em "Site configuration" > "Change site name" você troca para daylight-algo.netlify.app.
+5. Para atualizar depois: em "Deploys", arraste a pasta nova.
+
+COMO INSTALAR
+- iPhone: abra o link no Safari > Compartilhar > Adicionar à Tela de Início.
+- Android: abra no Chrome > três pontinhos > Instalar app.
+- Computador: abra no Chrome ou Edge > ícone de instalar na barra de endereço
+  (ou menu > Instalar Daylight).
+
+NÃO coloque nesta pasta nenhum arquivo com dados pessoais.
