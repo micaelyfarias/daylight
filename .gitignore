@@ -1,0 +1,9 @@
+# saída do build (gerada por tools/build_site.py)
+site/
+*.zip
+# arquivos de trabalho locais
+parts/
+node_modules/
+.env*
+*.log
+.DS_Store
