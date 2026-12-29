@@ -231,6 +231,8 @@ dialog::backdrop{background:rgba(74,13,46,.45)}
 .pet .bub[hidden]{display:none}
 @media(prefers-reduced-motion:no-preference){.pet .bird svg{animation:bob 3s ease-in-out infinite;transform-origin:50% 100%}@keyframes bob{0%,100%{transform:rotate(0)}50%{transform:rotate(-4deg)}}}
 @media(prefers-reduced-motion:no-preference){.pet .bird.hop{animation:petHop .6s ease}@keyframes petHop{0%,100%{transform:translateY(0)}35%{transform:translateY(-14px)}65%{transform:translateY(-4px)}}}
+.instban{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}.instban .ib-ic{font-size:30px}.instban .grow{flex:1 1 220px}.instban .x{margin-left:auto}.instban[hidden]{display:none}
+details.inst{border:1.5px solid #f1d3dd;border-radius:14px;padding:10px 14px;margin-bottom:10px;background:#fff}details.inst summary{cursor:pointer}details.inst ol{margin:10px 0 4px;padding-left:20px;line-height:1.55}
 @media(max-width:600px){.pet .bird{width:64px;height:80px}.pet .bub{margin-bottom:44px}}
 footer{padding-bottom:120px!important}
 .pday{background:var(--bg);border:1px dashed var(--line);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:6px}
@@ -300,6 +302,7 @@ a.tag.mlk{padding:6px 12px}
 
   <!-- PAINEL -->
   <section class="view" id="v-painel">
+    <div class="card instban" id="instBan" hidden><span class="ib-ic" aria-hidden="true">📲</span><div class="grow"><b>Coloque o Daylight na tela inicial</b><div class="small muted">Ele abre como um app, em tela cheia, e funciona até sem internet.</div></div><button class="main" data-inst-go hidden>Instalar agora</button><button data-inst-how>Como instalar</button><button class="x" id="instNo" aria-label="Agora não">×</button></div>
     <div class="hero">
       <div class="word">
         <span class="disco" data-sz="120" style="position:absolute;right:120px;top:-30px;opacity:.9"></span><svg class="bow" viewBox="0 0 120 80" aria-hidden="true"><path d="M60 38C42 8 8 2 6 28 4 54 40 56 60 38Z" fill="var(--pk)"/><path d="M60 38C78 8 112 2 114 28 116 54 80 56 60 38Z" fill="var(--pk)"/><path d="M54 42 38 78l12-5 7 7 5-36Z" fill="var(--pk)" opacity=".8"/><path d="M66 42l16 36-12-5-7 7-5-36Z" fill="var(--pk)" opacity=".8"/><path d="M60 38C46 22 22 16 20 28M60 38C74 22 98 16 100 28" stroke="#fff" stroke-opacity=".5" stroke-width="4" fill="none"/><ellipse cx="60" cy="39" rx="10" ry="12" fill="#fff"/></svg>
@@ -656,6 +659,7 @@ a.tag.mlk{padding:6px 12px}
     <div><b>Tom da cor principal</b><div class="row" id="sSw" style="margin-top:8px"></div></div>
     <div><b>Estampa do fundo</b><div class="row" id="sPat" style="margin-top:8px"></div></div>
     <div><b>Senha do app</b><div class="small muted" id="sPinState" style="margin:4px 0 8px"></div><div class="row"><input id="sPin" class="grow" inputmode="numeric" maxlength="4" placeholder="4 números" autocomplete="off"><button id="sPinOn">Salvar senha</button><button id="sPinOff" class="ghost">Remover</button></div></div>
+    <button data-inst-how>📲 Instalar o app no celular ou computador</button>
     <div class="row"><button class="grow" data-doc="termos">Termos de uso</button><button class="grow" data-doc="privacidade">Política de privacidade</button></div>
     <button id="sRedo">Refazer as boas-vindas</button>
     <button id="sCopy">Copiar backup dos meus dados</button>
@@ -665,6 +669,29 @@ a.tag.mlk{padding:6px 12px}
   </div>
 </dialog>
 <div class="pet" id="pet"><div class="bub" id="petBub" role="status"><button class="x" id="petX" aria-label="Fechar">×</button><b id="petName"></b><span id="petMsg"></span></div><button class="bird" id="petBird" aria-label="Mascote: toque para ver o que importa agora"></button></div>
+<dialog id="dInst" aria-label="Como instalar o Daylight" style="max-width:min(520px,94vw)">
+  <h2 style="margin-bottom:4px">Instale o Daylight 📲</h2>
+  <p class="small muted" style="margin-top:0">Com ele na tela inicial, o Daylight abre como um app de verdade: tela cheia, ícone próprio e funciona sem internet. É grátis e não ocupa quase nada.</p>
+  <div id="instNow" hidden style="margin-bottom:12px"><button class="main" data-inst-go style="width:100%">Instalar agora com um toque</button></div>
+  <div id="instWarn" class="small" hidden style="background:#fff3f7;border-radius:12px;padding:10px 12px;margin-bottom:12px"></div>
+  <details class="inst" data-os="ios"><summary><b>iPhone ou iPad</b></summary><ol>
+    <li>Abra o Daylight no <b>Safari</b>.</li>
+    <li>Toque no botão <b>Compartilhar</b>: o quadradinho com uma seta para cima, na barra de baixo.</li>
+    <li>Role a lista e toque em <b>Adicionar à Tela de Início</b>.</li>
+    <li>Toque em <b>Adicionar</b>, no canto de cima. Pronto: o ícone do Daylight aparece junto com os seus apps.</li></ol></details>
+  <details class="inst" data-os="android"><summary><b>Android</b></summary><ol>
+    <li>Abra o Daylight no <b>Chrome</b>.</li>
+    <li>Toque nos <b>três pontinhos</b>, no canto de cima.</li>
+    <li>Toque em <b>Instalar app</b> (em alguns celulares aparece <b>Adicionar à tela inicial</b>).</li>
+    <li>Confirme em <b>Instalar</b>. O Daylight aparece na tela inicial e na lista de apps.</li></ol></details>
+  <details class="inst" data-os="pc"><summary><b>Computador</b></summary><ol>
+    <li>Abra o Daylight no <b>Chrome</b> ou no <b>Edge</b>.</li>
+    <li>Clique no ícone de <b>instalar</b> no fim da barra de endereço (um monitor com uma setinha para baixo).</li>
+    <li>Clique em <b>Instalar</b>. O Daylight abre numa janela própria e ganha atalho na área de trabalho.</li>
+    <li>Não achou o ícone? Clique nos <b>três pontinhos</b> e procure <b>Instalar Daylight</b> (no Edge: <b>Aplicativos</b> e depois <b>Instalar este site como um aplicativo</b>).</li></ol></details>
+  <p class="small muted">Seus dados continuam guardados neste aparelho. Instalar não apaga nada.</p>
+  <button class="main" id="instClose" style="width:100%">Fechar</button>
+</dialog>
 <dialog id="dDoc" style="max-width:min(640px,94vw)"><div id="docBody"></div><button class="main" id="docClose" style="margin-top:14px">Entendi</button></dialog>
 <div id="lock" hidden><div class="brandn" style="font-size:44px">Daylight</div><div class="tagl">Digite sua senha</div><div id="pinDots"></div><div id="pinPad"></div><div id="pinMsg" class="small" style="min-height:20px;max-width:320px"></div><button class="ghost" id="pinForgot" style="color:#fff">Esqueci a senha</button></div>
 <div class="toast" id="toast"></div>
@@ -1501,7 +1528,7 @@ function obFinish(){const d=ob.d;
   const keep=S.habits.filter(h=>d.habits.includes(h.name));d.habits.forEach(n=>{if(!keep.some(h=>h.name==n))keep.push({id:uid(),name:n})});S.habits=keep;
   if(d.last){S.cycle.last=d.last;if(!S.cycle.hist.includes(d.last))S.cycle.hist.push(d.last)}S.cycle.len=Math.min(45,Math.max(20,d.len||28));
   d.goals.forEach((t,i)=>{if(!S.goals.some(g=>g.text==t))S.goals.push({id:uid(),text:t,area:AREAS[[5,2,1][i]],done:false})});
-  S.onboarded=true;save();$('#ob').classList.remove('on');go('painel');petShow()}
+  S.onboarded=true;save();$('#ob').classList.remove('on');go('painel');instUI();petShow()}
 $('#obBody').addEventListener('click',e=>{
   const w=e.target.closest('[data-word]');if(w){$('#o1').value=w.dataset.word;return}
   const sh=e.target.closest('[data-shade]');if(sh){ob.d.shade=sh.dataset.shade;rOb();return}
@@ -2247,6 +2274,27 @@ $('#muList').addEventListener('click',e=>{const b=e.target.closest('[data-mudel]
 fillCats();
 go(location.hash.slice(1)||'painel');
 if(!S.onboarded)openOb();
+/* ---------- INSTALAR O APP ---------- */
+let instEvt=null;const dI=$('#dInst');
+const isStand=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const ua=navigator.userAgent,isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1),isAnd=/Android/.test(ua);
+const inFrame=(()=>{try{return window.top!==window}catch(e){return true}})();
+function instUI(){document.querySelectorAll('[data-inst-go]').forEach(b=>b.hidden=!instEvt);$('#instNow').hidden=!instEvt;
+  $('#instBan').hidden=isStand()||inFrame||!!S.instHide||!S.onboarded}
+function openInst(){const os=isIOS?'ios':isAnd?'android':'pc';dI.querySelectorAll('details.inst').forEach(d=>d.open=d.dataset.os==os);
+  const w=$('#instWarn');let m='';
+  if(isStand())m='O Daylight já está instalado neste aparelho 💗';
+  else if(inFrame)m='Você está vendo o Daylight dentro de outra página. Para instalar, abra o link do Daylight direto no navegador.';
+  else if(isIOS&&/CriOS|FxiOS|Instagram|FBAN|FBAV/.test(ua))m='No iPhone, abra este link no Safari para instalar. Se você abriu pelo Instagram ou WhatsApp, toque nos três pontinhos e escolha abrir no navegador.';
+  else if(isAnd&&/Instagram|FBAN|FBAV|wv\)/.test(ua))m='Abra este link no Chrome para instalar. Se você abriu pelo Instagram ou WhatsApp, toque nos três pontinhos e escolha abrir no Chrome.';
+  w.textContent=m;w.hidden=!m;instUI();dI.showModal()}
+document.addEventListener('click',e=>{if(e.target.closest('[data-inst-how]')){if(dS.open)dS.close();openInst()}
+  else if(e.target.closest('[data-inst-go]')&&instEvt){instEvt.prompt();instEvt.userChoice.then(r=>{if(r.outcome=='accepted'){instEvt=null;instUI();if(dI.open)dI.close()}})}});
+$('#instClose').onclick=()=>dI.close();
+$('#instNo').onclick=()=>{S.instHide=1;save();instUI();toast('Tudo bem! Dá para instalar depois em Ajustes')};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;instUI()});
+addEventListener('appinstalled',()=>{instEvt=null;S.instHide=1;save();instUI();petSay('Agora eu moro na sua tela inicial! 📲💗')});
+instUI();
 petRefresh();if(S.onboarded)petShow();
 lockIfNeeded();
 (async()=>{

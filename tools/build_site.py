@@ -29,7 +29,7 @@ open(os.path.join(SITE,'index.html'),'w').write(s)
 m={"name":"Daylight","short_name":"Daylight","description":"Sua vida, seus planos, seu universo.","lang":"pt-BR","start_url":"./","scope":"./","display":"standalone","background_color":"#fbe6ec","theme_color":"#d9849b","orientation":"any",
  "icons":[{"src":"icons/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icons/icon-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
 open(os.path.join(SITE,'manifest.webmanifest'),'w').write(json.dumps(m,ensure_ascii=False,indent=1))
-open(os.path.join(SITE,'sw.js'),'w').write('''const C='daylight-v6';
+open(os.path.join(SITE,'sw.js'),'w').write('''const C='daylight-v7';
 const CORE=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!=C).map(x=>caches.delete(x)))));self.clients.claim()});
